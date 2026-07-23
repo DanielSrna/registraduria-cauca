@@ -1,8 +1,3 @@
-# KUNU
-
-Sistema de Gestion del Conocimiento para la Registraduria Nacional del Estado Civil
-Delegacion Departamental del Cauca.
-
 ## El problema
 
 En la entidad existe una alta rotacion de personal, lo que provoca fuga de memoria
