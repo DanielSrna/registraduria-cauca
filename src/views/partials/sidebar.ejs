@@ -1,0 +1,39 @@
+<aside class="sidebar">
+  <nav class="sidebar__nav">
+    <ul class="sidebar__menu">
+      <li class="sidebar__item">
+        <a href="/dashboard" class="sidebar__link <%= title === 'Panel de Control' ? 'sidebar__link--active' : '' %>">
+          <span class="sidebar__icon">■</span> Inicio
+        </a>
+      </li>
+      <li class="sidebar__item">
+        <a href="/documents" class="sidebar__link <%= title === 'Documentos' ? 'sidebar__link--active' : '' %>">
+          <span class="sidebar__icon">📄</span> Documentos
+        </a>
+      </li>
+      <li class="sidebar__item">
+        <a href="/videos" class="sidebar__link <%= title === 'Videos Explicativos' ? 'sidebar__link--active' : '' %>">
+          <span class="sidebar__icon">▶</span> Videos
+        </a>
+      </li>
+      <li class="sidebar__item">
+        <a href="/simulations" class="sidebar__link <%= title === 'Módulo de Práctica' ? 'sidebar__link--active' : '' %>">
+          <span class="sidebar__icon">✎</span> Simulador
+        </a>
+      </li>
+      <li class="sidebar__item">
+        <a href="/dashboard/progress" class="sidebar__link <%= title === 'Mi Progreso' ? 'sidebar__link--active' : '' %>">
+          <span class="sidebar__icon">★</span> Mi Progreso
+        </a>
+      </li>
+      <% if (user && user.role === 'admin') { %>
+        <li class="sidebar__divider"></li>
+        <li class="sidebar__item sidebar__item--admin">
+          <a href="/documents/create" class="sidebar__link">
+            <span class="sidebar__icon">➕</span> Subir Documento
+          </a>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+</aside>

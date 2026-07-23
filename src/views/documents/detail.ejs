@@ -1,0 +1,40 @@
+<div class="page-header">
+  <a href="/documents" class="back-link">&larr; Volver a documentos</a>
+  <h1 class="page-title"><%= document.title %></h1>
+  <div class="page-meta">
+    <span class="badge"><%= document.category ? document.category.name : 'Sin categoría' %></span>
+    <span>Actualizado: <%= new Date(document.updatedAt).toLocaleDateString('es-CO') %></span>
+    <span>Creado por: <%= document.createdBy ? document.createdBy.name : 'Sistema' %></span>
+  </div>
+</div>
+
+<% if (document.tags && document.tags.length > 0) { %>
+  <div class="tags-container">
+    <% document.tags.forEach(tag => { %>
+      <span class="tag"><%= tag %></span>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (document.summary) { %>
+  <div class="document-summary">
+    <h3>Resumen</h3>
+    <p><%= document.summary %></p>
+  </div>
+<% } %>
+
+<div class="document-content">
+  <h3>Contenido del Procedimiento</h3>
+  <div class="document-body">
+    <%- document.content.replace(/\n/g, '<br>') %>
+  </div>
+</div>
+
+<% if (user.role === 'admin') { %>
+  <div class="action-bar">
+    <a href="/documents/<%= document._id %>/edit" class="btn btn--primary">Editar Documento</a>
+    <form action="/documents/<%= document._id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('¿Está seguro de eliminar este documento?')">
+      <button type="submit" class="btn btn--danger">Eliminar</button>
+    </form>
+  </div>
+<% } %>

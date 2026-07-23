@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h1 class="page-title">Módulo de Práctica</h1>
+  <p class="page-subtitle">Simule los aplicativos reales de la Registraduría en un entorno guiado</p>
+</div>
+
+<% if (typeof success !== 'undefined' && success) { %>
+  <div class="alert alert--success"><%= success %></div>
+<% } %>
+
+<% if (simulations.length === 0) { %>
+  <div class="empty-state"><p>No hay simulaciones disponibles.</p></div>
+<% } else { %>
+  <div class="sim-grid">
+    <% simulations.forEach(sim => { 
+       const completed = completedIds.includes(sim._id.toString());
+    %>
+      <div class="sim-card <%= completed ? 'sim-card--completed' : '' %>">
+        <div class="sim-card__header">
+          <span class="sim-card__icon"><%= completed ? '✓' : '✎' %></span>
+          <span class="sim-card__difficulty difficulty--<%= sim.difficulty %>"><%= sim.difficulty %></span>
+        </div>
+        <div class="sim-card__body">
+          <h3 class="sim-card__title"><%= sim.title %></h3>
+          <p class="sim-card__desc"><%= sim.description %></p>
+          <div class="sim-card__meta">
+            <span class="badge"><%= sim.category ? sim.category.name : '' %></span>
+            <span><%= sim.steps.length %> pasos</span>
+          </div>
+        </div>
+        <div class="sim-card__footer">
+          <% if (completed) { %>
+            <span class="sim-card__completed-badge">✓ Completada</span>
+            <a href="/simulations/<%= sim._id %>" class="btn btn--outline btn--small">Repetir</a>
+          <% } else { %>
+            <a href="/simulations/<%= sim._id %>" class="btn btn--primary btn--small">Iniciar Práctica</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

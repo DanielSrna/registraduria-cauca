@@ -1,0 +1,61 @@
+<div class="page-header">
+  <h1 class="page-title">Documentos y Procedimientos</h1>
+  <p class="page-subtitle">Consulte manuales, normativas y flujos procedimentales</p>
+</div>
+
+<form action="/documents" method="GET" class="filter-bar">
+  <div class="filter-bar__search">
+    <input type="text" name="search" value="<%= searchQuery %>" placeholder="Buscar por palabra clave..." class="form-input">
+  </div>
+  <div class="filter-bar__select">
+    <select name="category" class="form-input" onchange="this.form.submit()">
+      <option value="">Todas las categorías</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>" <%= currentCategory === cat._id.toString() ? 'selected' : '' %>><%= cat.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit" class="btn btn--primary">Filtrar</button>
+  <% if (searchQuery || currentCategory) { %>
+    <a href="/documents" class="btn btn--outline">Limpiar</a>
+  <% } %>
+</form>
+
+<% if (documents.length === 0) { %>
+  <div class="empty-state">
+    <p>No se encontraron documentos. <% if (user.role === 'admin') { %><a href="/documents/create">Subir el primer documento</a><% } %></p>
+  </div>
+<% } else { %>
+  <div class="doc-list">
+    <% documents.forEach(doc => { %>
+      <a href="/documents/<%= doc._id %>" class="doc-card">
+        <div class="doc-card__icon">📄</div>
+        <div class="doc-card__body">
+          <h3 class="doc-card__title"><%= doc.title %></h3>
+          <% if (doc.summary) { %>
+            <p class="doc-card__summary"><%= doc.summary.substring(0, 150) %><%= doc.summary.length > 150 ? '...' : '' %></p>
+          <% } %>
+          <div class="doc-card__meta">
+            <span class="doc-card__category"><%= doc.category ? doc.category.name : 'Sin categoría' %></span>
+            <% if (doc.tags && doc.tags.length > 0) { %>
+              <span class="doc-card__tags">
+                <% doc.tags.slice(0, 3).forEach(tag => { %>
+                  <span class="tag"><%= tag %></span>
+                <% }) %>
+              </span>
+            <% } %>
+            <span class="doc-card__date"><%= new Date(doc.updatedAt).toLocaleDateString('es-CO') %></span>
+          </div>
+        </div>
+        <% if (user.role === 'admin') { %>
+          <div class="doc-card__actions" onclick="event.preventDefault(); event.stopPropagation();">
+            <a href="/documents/<%= doc._id %>/edit" class="btn btn--small">Editar</a>
+            <form action="/documents/<%= doc._id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('¿Eliminar este documento?')">
+              <button type="submit" class="btn btn--small btn--danger">Eliminar</button>
+            </form>
+          </div>
+        <% } %>
+      </a>
+    <% }) %>
+  </div>
+<% } %>

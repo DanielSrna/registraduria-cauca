@@ -1,0 +1,62 @@
+<div class="page-header">
+  <a href="/simulations" class="back-link">&larr; Volver a simulaciones</a>
+  <h1 class="page-title"><%= simulation.title %></h1>
+  <p class="page-subtitle"><%= simulation.description %></p>
+</div>
+
+<div class="sim-practice">
+  <div class="sim-progress">
+    <div class="sim-progress__bar">
+      <div class="sim-progress__fill" style="width: <%= Math.round(((currentStep + 1) / simulation.steps.length) * 100) %>%"></div>
+    </div>
+    <span class="sim-progress__text">Paso <%= currentStep + 1 %> de <%= simulation.steps.length %></span>
+  </div>
+
+  <div class="sim-screen">
+    <div class="sim-screen__header">
+      <span class="sim-screen__app-title">Aplicativo Registraduría — Simulación</span>
+    </div>
+    <div class="sim-screen__body">
+      <% const step = simulation.steps[currentStep]; %>
+      <h3 class="sim-step-title"><%= step.title %></h3>
+      <p class="sim-step-instruction"><%= step.instruction %></p>
+
+      <% if (feedback) { %>
+        <div class="sim-feedback <%= feedback.correct ? 'sim-feedback--success' : 'sim-feedback--error' %>">
+          <%= feedback.message %>
+        </div>
+      <% } %>
+
+      <form action="/simulations/<%= simulation._id %>/step" method="POST" class="sim-form">
+        <input type="hidden" name="stepIndex" value="<%= currentStep %>">
+
+        <% if (step.fieldType === 'none') { %>
+          <button type="submit" name="answer" value="ok" class="btn btn--primary">Siguiente Paso &rarr;</button>
+        <% } else { %>
+          <div class="form-group">
+            <label for="answer" class="form-label"><%= step.fieldLabel || 'Ingrese su respuesta' %></label>
+            <% if (step.fieldType === 'select') { %>
+              <select id="answer" name="answer" class="form-input" <%= feedback && feedback.correct ? 'disabled' : '' %>>
+                <option value="">Seleccione una opción</option>
+                <% (step.options || []).forEach(opt => { %>
+                  <option value="<%= opt %>" <%= typeof userAnswer !== 'undefined' && userAnswer === opt ? 'selected' : '' %>><%= opt %></option>
+                <% }) %>
+              </select>
+            <% } else { %>
+              <input type="<%= step.fieldType %>" id="answer" name="answer" class="form-input"
+                     value="<%= typeof userAnswer !== 'undefined' && userAnswer ? userAnswer : '' %>"
+                     <%= feedback && feedback.correct ? 'disabled' : '' %>
+                     autocomplete="off">
+            <% } %>
+          </div>
+
+          <% if (!feedback) { %>
+            <button type="submit" class="btn btn--primary">Verificar Respuesta</button>
+          <% } else if (!feedback.correct) { %>
+            <button type="submit" class="btn btn--outline">Intentar de nuevo</button>
+          <% } %>
+        <% } %>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="page-header">
+  <h1 class="page-title">Panel de Control</h1>
+  <p class="page-subtitle">Bienvenido, <%= user.name %></p>
+</div>
+
+<div class="progress-cards">
+  <div class="progress-card">
+    <div class="progress-card__icon">📄</div>
+    <div class="progress-card__info">
+      <span class="progress-card__value"><%= progress.docsViewed %> / <%= progress.totalDocs %></span>
+      <span class="progress-card__label">Documentos consultados</span>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" style="width: <%= progress.docsPercent %>%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-card">
+    <div class="progress-card__icon">▶</div>
+    <div class="progress-card__info">
+      <span class="progress-card__value"><%= progress.videosWatched %> / <%= progress.totalVideos %></span>
+      <span class="progress-card__label">Videos vistos</span>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" style="width: <%= progress.videosPercent %>%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-card">
+    <div class="progress-card__icon">✎</div>
+    <div class="progress-card__info">
+      <span class="progress-card__value"><%= progress.simsCompleted %> / <%= progress.totalSims %></span>
+      <span class="progress-card__label">Simulaciones completadas</span>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" style="width: <%= progress.simsPercent %>%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="card">
+    <h2 class="card__title">Acceso Rápido</h2>
+    <div class="quick-links">
+      <a href="/documents" class="quick-link">
+        <span class="quick-link__icon">📄</span>
+        <span>Consultar Documentos</span>
+      </a>
+      <a href="/videos" class="quick-link">
+        <span class="quick-link__icon">▶</span>
+        <span>Ver Videos</span>
+      </a>
+      <a href="/simulations" class="quick-link">
+        <span class="quick-link__icon">✎</span>
+        <span>Ir al Simulador</span>
+      </a>
+      <a href="/dashboard/search" class="quick-link">
+        <span class="quick-link__icon">🔍</span>
+        <span>Buscar Procedimientos</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title">Búsquedas Recientes</h2>
+    <% if (recentSearches.length === 0) { %>
+      <p class="text-muted">Aún no has realizado búsquedas.</p>
+    <% } else { %>
+      <ul class="search-list">
+        <% recentSearches.forEach(s => { %>
+          <li class="search-list__item">
+            <a href="/dashboard/search?q=<%= encodeURIComponent(s.query) %>" class="search-list__link">
+              <%= s.query %>
+            </a>
+            <span class="search-list__date"><%= new Date(s.timestamp).toLocaleDateString('es-CO') %></span>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</div>

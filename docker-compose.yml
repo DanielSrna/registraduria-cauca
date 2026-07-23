@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: registraduria_app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb+srv://pofesto:3135@cluster0.rnhn7.mongodb.net/registraduriaProyecto?appName=Cluster0
+      - JWT_SECRET=registraduria_cauca_jwt_secret_2024
+      - JWT_EXPIRES_IN=8h
+      - BCRYPT_ROUNDS=10
+      - NODE_ENV=development
+    volumes:
+      - ./src:/app/src
+      - ./seed:/app/seed
+    command: >
+      sh -c "node seed/seed.js && node src/server.js"

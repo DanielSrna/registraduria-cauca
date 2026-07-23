@@ -1,0 +1,48 @@
+<div class="page-header">
+  <h1 class="page-title">Buscador</h1>
+  <p class="page-subtitle">Encuentre procedimientos, manuales y normativas</p>
+</div>
+
+<form action="/dashboard/search" method="GET" class="search-form">
+  <div class="search-form__input">
+    <input type="text" name="q" value="<%= query %>" class="form-input form-input--large" placeholder="Buscar por palabra clave (ej: registro civil, cédula, identificación...)" autofocus>
+  </div>
+  <button type="submit" class="btn btn--primary btn--large">Buscar</button>
+</form>
+
+<% if (query) { %>
+  <div class="search-results">
+    <h2 class="section-title">Resultados para "<%= query %>" (<%= results.length %> encontrados)</h2>
+    <% if (results.length === 0) { %>
+      <div class="empty-state">
+        <p>No se encontraron resultados. Intente con otras palabras clave.</p>
+      </div>
+    <% } else { %>
+      <div class="doc-list">
+        <% results.forEach(doc => { %>
+          <a href="/documents/<%= doc._id %>" class="doc-card">
+            <div class="doc-card__icon">📄</div>
+            <div class="doc-card__body">
+              <h3 class="doc-card__title"><%= doc.title %></h3>
+              <% if (doc.summary) { %>
+                <p class="doc-card__summary"><%= doc.summary.substring(0, 150) %></p>
+              <% } %>
+              <div class="doc-card__meta">
+                <span class="badge"><%= doc.category ? doc.category.name : 'Sin categoría' %></span>
+                <% if (doc.tags && doc.tags.length > 0) { %>
+                  <% doc.tags.forEach(tag => { %>
+                    <span class="tag"><%= tag %></span>
+                  <% }) %>
+                <% } %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="search-placeholder">
+    <p>Ingrese una palabra clave en el campo de búsqueda para encontrar procedimientos.</p>
+  </div>
+<% } %>

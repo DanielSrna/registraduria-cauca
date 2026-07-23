@@ -1,0 +1,84 @@
+<div class="page-header">
+  <h1 class="page-title">Mi Progreso</h1>
+  <p class="page-subtitle">Bitácora de aprendizaje y uso del sistema</p>
+</div>
+
+<div class="progress-section">
+  <h2 class="section-title">Documentos Consultados</h2>
+  <% if (progress && progress.documentsViewed.length > 0) { %>
+    <div class="item-list">
+      <% progress.documentsViewed.forEach(doc => { %>
+        <div class="item-row">
+          <span class="item-row__icon">📄</span>
+          <div class="item-row__body">
+            <a href="/documents/<%= doc._id %>" class="item-row__title"><%= doc.title %></a>
+            <span class="badge"><%= doc.category ? doc.category.name : '' %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">Aún no ha consultado documentos.</p>
+  <% } %>
+</div>
+
+<div class="progress-section">
+  <h2 class="section-title">Videos Vistos</h2>
+  <% if (progress && progress.videosWatched.length > 0) { %>
+    <div class="item-list">
+      <% progress.videosWatched.forEach(video => { %>
+        <div class="item-row">
+          <span class="item-row__icon">▶</span>
+          <div class="item-row__body">
+            <a href="/videos/<%= video._id %>" class="item-row__title"><%= video.title %></a>
+            <span class="badge"><%= video.category ? video.category.name : '' %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">Aún no ha visto videos.</p>
+  <% } %>
+</div>
+
+<div class="progress-section">
+  <h2 class="section-title">Simulaciones Completadas</h2>
+  <% if (progress && progress.simulationsCompleted.length > 0) { %>
+    <div class="item-list">
+      <% progress.simulationsCompleted.forEach(sim => { %>
+        <div class="item-row item-row--completed">
+          <span class="item-row__icon">✓</span>
+          <div class="item-row__body">
+            <span class="item-row__title"><%= sim.title %></span>
+            <span class="badge"><%= sim.category ? sim.category.name : '' %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">Aún no ha completado simulaciones.</p>
+  <% } %>
+</div>
+
+<div class="progress-section">
+  <h2 class="section-title">Historial de Búsquedas</h2>
+  <% if (searchHistory.length > 0) { %>
+    <div class="item-list">
+      <% searchHistory.forEach(s => { %>
+        <div class="item-row">
+          <span class="item-row__icon">🔍</span>
+          <div class="item-row__body">
+            <a href="/dashboard/search?q=<%= encodeURIComponent(s.query) %>" class="item-row__title"><%= s.query %></a>
+            <span><%= new Date(s.timestamp).toLocaleString('es-CO') %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">Sin búsquedas registradas.</p>
+  <% } %>
+</div>
+
+<% if (lastAccess) { %>
+  <p class="text-muted text-center">Último acceso: <%= new Date(lastAccess).toLocaleString('es-CO') %></p>
+<% } %>

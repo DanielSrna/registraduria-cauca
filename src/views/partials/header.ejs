@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="header__inner">
+    <a href="/dashboard" class="header__logo">
+      <span class="header__logo-icon">★</span>
+      <span class="header__logo-text">Registraduría del Cauca</span>
+    </a>
+    <nav class="header__nav">
+      <form action="/dashboard/search" method="GET" class="header__search">
+        <input type="text" name="q" placeholder="Buscar procedimientos..." class="header__search-input" aria-label="Buscar">
+        <button type="submit" class="header__search-btn" aria-label="Buscar">🔍</button>
+      </form>
+      <div class="header__user">
+        <span class="header__user-role"><%= user.role === 'admin' ? 'Administrador' : 'Funcionario' %></span>
+      </div>
+      <a href="/auth/logout" class="header__logout">Salir</a>
+    </nav>
+  </div>
+</header>

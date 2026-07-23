@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Registraduría Cauca' %> | Registraduría Cauca</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% if (typeof user !== 'undefined' && user) { %>
+    <%- include("../partials/header") %>
+    <div class="layout">
+      <%- include("../partials/sidebar") %>
+      <main class="main-content">
+        <%- include("../" + page) %>
+      </main>
+    </div>
+  <% } else { %>
+    <%- include("../" + page) %>
+  <% } %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

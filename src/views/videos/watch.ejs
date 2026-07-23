@@ -1,0 +1,30 @@
+<div class="page-header">
+  <a href="/videos" class="back-link">&larr; Volver a videos</a>
+  <h1 class="page-title"><%= video.title %></h1>
+</div>
+
+<div class="video-player">
+  <div class="video-player__screen">
+    <div class="video-player__placeholder">
+      <div class="video-player__placeholder-icon">▶</div>
+      <p class="video-player__placeholder-text">Video Explicativo de la Registraduría</p>
+      <p class="video-player__placeholder-sub"><%= video.title %></p>
+      <p class="video-player__placeholder-duration">Duración: <%= video.duration %></p>
+    </div>
+  </div>
+  <div class="video-player__info">
+    <p><%= video.description %></p>
+    <span class="badge"><%= video.category ? video.category.name : '' %></span>
+  </div>
+</div>
+
+<div class="video-nav">
+  <% if (prevVideo) { %>
+    <a href="/videos/<%= prevVideo._id %>" class="btn btn--outline">&larr; Anterior: <%= prevVideo.title %></a>
+  <% } else { %>
+    <span></span>
+  <% } %>
+  <% if (nextVideo) { %>
+    <a href="/videos/<%= nextVideo._id %>" class="btn btn--outline">Siguiente: <%= nextVideo.title %> &rarr;</a>
+  <% } %>
+</div>

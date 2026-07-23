@@ -1,0 +1,38 @@
+<div class="page-header">
+  <h1 class="page-title">Videos Explicativos</h1>
+  <p class="page-subtitle">Aprenda los procedimientos de identificación mediante videos guiados</p>
+</div>
+
+<form action="/videos" method="GET" class="filter-bar">
+  <div class="filter-bar__select" style="flex:1">
+    <select name="category" class="form-input" onchange="this.form.submit()">
+      <option value="">Todas las categorías</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>" <%= currentCategory === cat._id.toString() ? 'selected' : '' %>><%= cat.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <% if (currentCategory) { %>
+    <a href="/videos" class="btn btn--outline">Limpiar</a>
+  <% } %>
+</form>
+
+<% if (videos.length === 0) { %>
+  <div class="empty-state"><p>No hay videos disponibles en esta categoría.</p></div>
+<% } else { %>
+  <div class="video-grid">
+    <% videos.forEach(video => { %>
+      <a href="/videos/<%= video._id %>" class="video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">▶</span>
+          <span class="video-card__duration"><%= video.duration %></span>
+        </div>
+        <div class="video-card__body">
+          <h3 class="video-card__title"><%= video.title %></h3>
+          <p class="video-card__desc"><%= video.description ? video.description.substring(0, 80) : '' %></p>
+          <span class="video-card__category"><%= video.category ? video.category.name : '' %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
